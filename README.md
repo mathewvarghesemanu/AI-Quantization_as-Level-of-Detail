@@ -22,8 +22,24 @@ Bibtex:
 ```
 
 **Dependencies**
-1. h5py--to save samples
-2. Tensorflow 1.2 or later
+1. Python 3.7.x
+2. TensorFlow 1.15.0
+3. `numpy`, `scipy`, `h5py`, `matplotlib`, `scikit-learn`, `six`, `Cython`
+
+The repository uses `tf.Session` and `tensorflow.contrib`, so it is a TensorFlow 1.x project. Modern Python or TensorFlow 2.x installs are not compatible.
+
+The pinned environment used in this repo is captured in:
+```
+environment.yml
+requirements-legacy.txt
+```
+
+If you are using the Human3.6M data, extract `data/h3.6m.zip` so the dataset lives under:
+```
+data/h3.6m/dataset
+```
+
+The TensorFlow message about loading or probing CUDA/cuDNN DLLs is only an informational startup log by itself. If the run stops right after that line, check the next lines or dataset paths rather than assuming cuDNN is the root cause.
 
 **Train**
 

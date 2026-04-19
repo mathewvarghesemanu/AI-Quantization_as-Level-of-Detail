@@ -39,3 +39,4 @@ AI_LOD_research_paper
 *.out
 *.pdf
 *.synctex.gz
+!Models/CNNAdTrain_GANWEIGHT0.010000_Sampling0.950000WindownLength20-20000.meta

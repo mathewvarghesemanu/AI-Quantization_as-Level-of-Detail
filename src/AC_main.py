@@ -1,16 +1,9 @@
 #!/usr/bin/env python
 
-import VAE
-
-
-import importlib
-import humanEncoder
-import humanEncoder_cmu
-import humanEncoder_ablation
-import importlib
-import tensorflow as tf
-import tensorflow.contrib.layers as tcl
 import argparse
+import os
+
+from runtime_checks import ensure_h36m_dataset, ensure_legacy_python
 
 def str2bool(v):
     if v.lower() in ('yes', 'true', 't', 'y-', '1'):
@@ -32,6 +25,19 @@ parse.add_argument("--is_sampling",help="the current phase",type=bool,default=Fa
 parse.add_argument("--checkpoint", help="specify which model to load in", default=20000, type=int)
 parse.add_argument("--dataset",help="choose a dataset for training",default="human3.6m",type=str)
 args = parse.parse_args()
+
+ensure_legacy_python()
+ensure_h36m_dataset(args.dataset, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import VAE
+import humanEncoder
+import humanEncoder_ablation
+import humanEncoder_cmu
+import tensorflow as tf
+
+from runtime_checks import ensure_tensorflow_1x
+
+ensure_tensorflow_1x(tf)
 
 print(args)
 

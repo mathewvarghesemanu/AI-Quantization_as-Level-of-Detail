@@ -27,6 +27,8 @@ notebooks/outputs
 # Log files
 logs/
 
+#Research paper files
+AI_LOD_research_paper
 # LaTeX build artifacts
 *.aux
 *.bbl

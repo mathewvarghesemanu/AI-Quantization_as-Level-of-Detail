@@ -202,7 +202,7 @@ def main():
       nframes_gt, nframes_pred = expmap_gt.shape[0], expmap_pred.shape[0]
 
       # Put them together and revert the coordinate space
-      expmap_all = revert_coordinate_space( np.vstack((expmap_gt, expmap_pred)), np.array([[0,0,-1],[0,1,0],[0,0,-1]]), np.zeros(3) )
+      expmap_all = revert_coordinate_space( np.vstack((expmap_gt, expmap_pred)), np.array([[0,0,-1],[0,1,0],[1,0,0]]), np.zeros(3) )
       expmap_gt   = expmap_all[:nframes_gt,:]
       expmap_pred = expmap_all[nframes_gt:,:]
 
